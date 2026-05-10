@@ -7,18 +7,51 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using Newtonsoft.Json;
+using System.IO;
 
 namespace PROYECTO_PROGRAMACION__Punto_de_venta
 {
     public partial class Form1 : Form
     {
         List<Producto> listaProductos = new List<Producto>();
+        string rutaArchivo = "productos.json";
         public Form1()
         {
             InitializeComponent();
+            CargarProductos();
         }
 
+        private void GuardarProductos()
+        {
+            string json = JsonConvert.SerializeObject(listaProductos, Formatting.Indented);
+
+            File.WriteAllText(rutaArchivo, json);
+        }
+
+        private void CargarProductos()
+        {
+            if (File.Exists(rutaArchivo))
+            {
+                string json = File.ReadAllText(rutaArchivo);
+
+                listaProductos = JsonConvert.DeserializeObject<List<Producto>>(json);
+
+                dataGridView1.Rows.Clear();
+
+                foreach (Producto producto in listaProductos)
+                {
+                    dataGridView1.Rows.Add(
+                        producto.codigo,
+                        producto.nombre,
+                        producto.marca,
+                        producto.precioCompra,
+                        producto.precioVenta,
+                        producto.existencia
+                    );
+                }
+            }
+        }
         private void Form1_Load(object sender, EventArgs e)
         {
 
@@ -43,7 +76,7 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             );
 
             listaProductos.Add(nuevoProducto);
-
+            GuardarProductos();
             dataGridView1.Rows.Add(
                 nuevoProducto.codigo,
                 nuevoProducto.nombre,
@@ -54,6 +87,8 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             );
 
             MessageBox.Show("Producto agregado correctamente");
+            GuardarProductos(); 
+            limpiarCampos();
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -93,6 +128,16 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
 
                 MessageBox.Show("Producto editado correctamente");
             }
+        }
+
+        private void limpiarCampos()
+        {
+            textBox1.Clear();
+            textBox2.Clear();
+            textBox3.Clear();
+            textBox4.Clear();
+            textBox5.Clear();
+            textBox6.Clear();
         }
     }
 }
