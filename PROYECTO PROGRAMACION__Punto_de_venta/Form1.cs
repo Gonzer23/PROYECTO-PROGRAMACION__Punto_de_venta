@@ -29,6 +29,23 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             CargarVentas();
             CargarClientesComboBox();
             CargarProductosComboBox();
+            MostrarVentas();
+        }
+        private void MostrarVentas()
+        {
+            dataGridView4.Rows.Clear();
+
+            foreach (Venta venta in listaVentas)
+            {
+                dataGridView4.Rows.Add(
+                    venta.nit,
+                    venta.nombre,
+                    venta.apellido,
+                    venta.fecha,
+                    venta.estado,
+                    venta.total
+                );
+            }
         }
         private void CargarVentas()
         {
@@ -103,10 +120,6 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
                     );
                 }
             }
-        }
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
         }
 
         private void CargarClientesComboBox()
@@ -363,7 +376,11 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
 
         private void button8_Click(object sender, EventArgs e)
         {
-            string cliente = comboBox1.Text;
+            string nit = comboBox1.Text;
+
+            string nombre = textBox12.Text;
+
+            string apellido = textBox13.Text;
 
             string fecha = dateTimePicker1.Value.ToShortDateString();
 
@@ -372,7 +389,9 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             double total = totalVenta;
 
             Venta nuevaVenta = new Venta(
-                cliente,
+                nit,
+                nombre,
+                apellido,
                 fecha,
                 estado,
                 total
@@ -381,6 +400,8 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             listaVentas.Add(nuevaVenta);
 
             GuardarVentas();
+
+            MostrarVentas();
 
             MessageBox.Show("Venta generada correctamente");
 
