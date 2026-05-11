@@ -576,5 +576,27 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             comboBox3.SelectedIndex = -1;
         }
 
+        private void button9_Click(object sender, EventArgs e)
+        {
+            DateTime fechaInicio = dateTimePicker2.Value.Date;
+
+            DateTime fechaFinal = dateTimePicker3.Value.Date;
+
+            double totalVentas = 0;
+
+            foreach (Venta venta in listaVentas)
+            {
+                DateTime fechaVenta =
+                    Convert.ToDateTime(venta.fecha);
+
+                if (fechaVenta >= fechaInicio &&
+                    fechaVenta <= fechaFinal)
+                {
+                    totalVentas += venta.total;
+                }
+            }
+
+            textBox16.Text = totalVentas.ToString();
+        }
     }
 }
