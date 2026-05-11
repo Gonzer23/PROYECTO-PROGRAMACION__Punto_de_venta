@@ -8,6 +8,7 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
 {
     public class Venta
     {
+        public int numeroFactura;
         public string nit;
         public string nombre;
         public string apellido;
@@ -15,10 +16,15 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
         public string estado;
         public double total;
 
-        public Venta(string nit, string nombre,
-                     string apellido, string fecha,
-                     string estado, double total)
+        public Venta(int numeroFactura,
+                     string nit,
+                     string nombre,
+                     string apellido,
+                     string fecha,
+                     string estado,
+                     double total)
         {
+            this.numeroFactura = numeroFactura;
             this.nit = nit;
             this.nombre = nombre;
             this.apellido = apellido;

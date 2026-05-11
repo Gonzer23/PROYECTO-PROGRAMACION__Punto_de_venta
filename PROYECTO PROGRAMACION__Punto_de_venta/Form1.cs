@@ -21,15 +21,34 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
         string rutaClientes = "clientes.json";
         List<Venta> listaVentas = new List<Venta>();
         string rutaVentas = "ventas.json";
+        List<DetalleVenta> listaDetalleVentas = new List<DetalleVenta>();
+        int numeroFactura = 1;
+        string rutaDetalleVentas = "detalleventas.json";
         public Form1()
         {
             InitializeComponent();
             CargarProductos();
             CargarClientes();
             CargarVentas();
+            CargarDetalleVentas();
             CargarClientesComboBox();
             CargarProductosComboBox();
             MostrarVentas();
+        }
+        private void GuardarDetalleVentas()
+        {
+            string json = JsonConvert.SerializeObject(listaDetalleVentas, Formatting.Indented);
+
+            File.WriteAllText(rutaDetalleVentas, json);
+        }
+        private void CargarDetalleVentas()
+        {
+            if (File.Exists(rutaDetalleVentas))
+            {
+                string json = File.ReadAllText(rutaDetalleVentas);
+
+                listaDetalleVentas = JsonConvert.DeserializeObject<List<DetalleVenta>>(json);
+            }
         }
         private void MostrarVentas()
         {
@@ -423,6 +442,7 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
 
                 return;
             }
+
             string nit = comboBox1.Text;
 
             string nombre = textBox12.Text;
@@ -436,6 +456,7 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             double total = totalVenta;
 
             Venta nuevaVenta = new Venta(
+                numeroFactura,
                 nit,
                 nombre,
                 apellido,
@@ -446,11 +467,30 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
 
             listaVentas.Add(nuevaVenta);
 
+            foreach (DataGridViewRow fila in dataGridView3.Rows)
+            {
+                int codigoProducto = Convert.ToInt32(fila.Cells[0].Value);
+
+                int cantidad = Convert.ToInt32(fila.Cells[2].Value);
+
+                DetalleVenta nuevoDetalle = new DetalleVenta(
+                    numeroFactura,
+                    codigoProducto,
+                    cantidad
+                );
+
+                listaDetalleVentas.Add(nuevoDetalle);
+            }
+
             GuardarVentas();
+
+            GuardarDetalleVentas();
 
             MostrarVentas();
 
             MessageBox.Show("Venta generada correctamente");
+
+            numeroFactura++;
 
             dataGridView3.Rows.Clear();
 
