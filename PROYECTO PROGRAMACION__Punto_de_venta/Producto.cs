@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace PROYECTO_PROGRAMACION__Punto_de_venta
 {
-    internal class Producto
+    public class Producto
     {
         public int codigo;
         public string nombre;
