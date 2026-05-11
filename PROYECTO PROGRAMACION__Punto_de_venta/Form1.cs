@@ -139,5 +139,21 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             textBox5.Clear();
             textBox6.Clear();
         }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow != null)
+            {
+                int fila = dataGridView1.CurrentRow.Index;
+
+                listaProductos.RemoveAt(fila);
+
+                dataGridView1.Rows.RemoveAt(fila);
+
+                GuardarProductos();
+
+                MessageBox.Show("Producto eliminado correctamente");
+            }
+        }
     }
 }
