@@ -34,6 +34,26 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             CargarClientesComboBox();
             CargarProductosComboBox();
             MostrarVentas();
+            MostrarVentasPendientes();
+        }
+        private void MostrarVentasPendientes()
+        {
+            dataGridView5.Rows.Clear();
+
+            foreach (Venta venta in listaVentas)
+            {
+                if (venta.estado == "Pendiente")
+                {
+                    dataGridView5.Rows.Add(
+                        venta.numeroFactura,
+                        venta.nit,
+                        venta.nombre,
+                        venta.fecha,
+                        venta.estado,
+                        venta.total
+                    );
+                }
+            }
         }
         private void GuardarDetalleVentas()
         {
@@ -500,6 +520,7 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             GuardarProductos();
             CargarProductos();
             MostrarVentas();
+            MostrarVentasPendientes();
 
             MessageBox.Show("Venta generada correctamente");
 
