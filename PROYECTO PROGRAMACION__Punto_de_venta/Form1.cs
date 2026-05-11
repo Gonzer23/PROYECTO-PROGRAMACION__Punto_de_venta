@@ -142,6 +142,17 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
         }
         private void button1_Click(object sender, EventArgs e)
         {
+            if (textBox1.Text == "" ||
+                textBox2.Text == "" ||
+                textBox3.Text == "" ||
+                textBox4.Text == "" ||
+                textBox5.Text == "" ||
+                textBox6.Text == "")
+            {
+                MessageBox.Show("Complete todos los campos");
+
+                return;
+            }
             int codigo = Convert.ToInt32(textBox1.Text);
             string nombre = textBox2.Text;
             string marca = textBox3.Text;
@@ -227,6 +238,16 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
 
         private void button6_Click(object sender, EventArgs e)
         {
+            if (textBox7.Text == "" ||
+                textBox8.Text == "" ||
+                textBox9.Text == "" ||
+                textBox10.Text == "" ||
+                textBox11.Text == "")
+            {
+                MessageBox.Show("Complete todos los campos");
+
+                return;
+            }
             string nit = textBox7.Text;
             string nombre = textBox8.Text;
             string apellido = textBox9.Text;
@@ -348,6 +369,26 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
 
         private void button7_Click(object sender, EventArgs e)
         {
+            if (comboBox1.SelectedIndex == -1)
+            {
+                MessageBox.Show("Seleccione un cliente");
+
+                return;
+            }
+
+            if (comboBox2.SelectedIndex == -1)
+            {
+                MessageBox.Show("Seleccione un producto");
+
+                return;
+            }
+
+            if (textBox14.Text == "")
+            {
+                MessageBox.Show("Ingrese cantidad");
+
+                return;
+            }
             int indice = comboBox2.SelectedIndex;
 
             if (indice >= 0)
@@ -376,6 +417,12 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
 
         private void button8_Click(object sender, EventArgs e)
         {
+            if (dataGridView3.Rows.Count == 0)
+            {
+                MessageBox.Show("No hay productos en la venta");
+
+                return;
+            }
             string nit = comboBox1.Text;
 
             string nombre = textBox12.Text;
