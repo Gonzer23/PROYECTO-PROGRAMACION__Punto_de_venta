@@ -35,6 +35,36 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             CargarProductosComboBox();
             MostrarVentas();
             MostrarVentasPendientes();
+            MostrarProductosMasVendidos();
+        }
+        private void MostrarProductosMasVendidos()
+        {
+            dataGridView6.Rows.Clear();
+
+            var productosVendidos = listaDetalleVentas
+                .GroupBy(d => d.codigoProducto)
+                .Select(g => new
+                {
+                    Codigo = g.Key,
+                    CantidadVendida = g.Sum(x => x.cantidad)
+                })
+                .OrderByDescending(x => x.CantidadVendida);
+
+            foreach (var productoVendido in productosVendidos)
+            {
+                Producto producto = listaProductos.Find(
+                    p => p.codigo == productoVendido.Codigo
+                );
+
+                if (producto != null)
+                {
+                    dataGridView6.Rows.Add(
+                        producto.codigo,
+                        producto.nombre,
+                        productoVendido.CantidadVendida
+                    );
+                }
+            }
         }
         private void MostrarVentasPendientes()
         {
@@ -521,6 +551,7 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             CargarProductos();
             MostrarVentas();
             MostrarVentasPendientes();
+            MostrarProductosMasVendidos();
 
             MessageBox.Show("Venta generada correctamente");
 
