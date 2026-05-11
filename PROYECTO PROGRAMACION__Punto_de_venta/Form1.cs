@@ -19,15 +19,32 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
         List<Cliente> listaClientes = new List<Cliente>();
         double totalVenta = 0;
         string rutaClientes = "clientes.json";
+        List<Venta> listaVentas = new List<Venta>();
+        string rutaVentas = "ventas.json";
         public Form1()
         {
             InitializeComponent();
             CargarProductos();
             CargarClientes();
+            CargarVentas();
             CargarClientesComboBox();
             CargarProductosComboBox();
         }
+        private void CargarVentas()
+        {
+            if (File.Exists(rutaVentas))
+            {
+                string json = File.ReadAllText(rutaVentas);
 
+                listaVentas = JsonConvert.DeserializeObject<List<Venta>>(json);
+            }
+        }
+        private void GuardarVentas()
+        {
+            string json = JsonConvert.SerializeObject(listaVentas, Formatting.Indented);
+
+            File.WriteAllText(rutaVentas, json);
+        }
         private void GuardarProductos()
         {
             string json = JsonConvert.SerializeObject(listaProductos, Formatting.Indented);
@@ -343,5 +360,48 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
                 MessageBox.Show("Producto agregado a la venta");
             }
         }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            string cliente = comboBox1.Text;
+
+            string fecha = dateTimePicker1.Value.ToShortDateString();
+
+            string estado = comboBox3.Text;
+
+            double total = totalVenta;
+
+            Venta nuevaVenta = new Venta(
+                cliente,
+                fecha,
+                estado,
+                total
+            );
+
+            listaVentas.Add(nuevaVenta);
+
+            GuardarVentas();
+
+            MessageBox.Show("Venta generada correctamente");
+
+            dataGridView3.Rows.Clear();
+
+            totalVenta = 0;
+
+            textBox15.Text = "";
+            limpiar_venta();
+        }
+
+        private void limpiar_venta()
+        {
+            comboBox1.SelectedIndex = -1;
+            textBox12.Clear();
+            textBox13.Clear();
+            comboBox2.SelectedIndex = -1;
+            textBox14.Clear();
+            textBox15.Clear();
+            comboBox3.SelectedIndex = -1;
+        }
+
     }
 }

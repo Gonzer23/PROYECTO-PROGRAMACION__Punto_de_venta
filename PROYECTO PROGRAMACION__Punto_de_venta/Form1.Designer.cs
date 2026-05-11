@@ -643,6 +643,7 @@
             this.button8.TabIndex = 13;
             this.button8.Text = "GENERAR VENTA";
             this.button8.UseVisualStyleBackColor = true;
+            this.button8.Click += new System.EventHandler(this.button8_Click);
             // 
             // groupBox5
             // 
