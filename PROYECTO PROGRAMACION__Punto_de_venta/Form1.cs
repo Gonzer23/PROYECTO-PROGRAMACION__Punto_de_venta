@@ -473,6 +473,14 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
 
                 int cantidad = Convert.ToInt32(fila.Cells[2].Value);
 
+                foreach (Producto producto in listaProductos)
+                {
+                    if (producto.codigo == codigoProducto)
+                    {
+                        producto.existencia -= cantidad;
+                    }
+                }
+
                 DetalleVenta nuevoDetalle = new DetalleVenta(
                     numeroFactura,
                     codigoProducto,
@@ -481,11 +489,10 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
 
                 listaDetalleVentas.Add(nuevoDetalle);
             }
-
             GuardarVentas();
-
             GuardarDetalleVentas();
-
+            GuardarProductos();
+            CargarProductos();
             MostrarVentas();
 
             MessageBox.Show("Venta generada correctamente");
