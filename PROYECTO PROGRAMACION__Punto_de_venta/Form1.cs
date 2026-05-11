@@ -16,10 +16,13 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
     {
         List<Producto> listaProductos = new List<Producto>();
         string rutaArchivo = "productos.json";
+        List<Cliente> listaClientes = new List<Cliente>();
+        string rutaClientes = "clientes.json";
         public Form1()
         {
             InitializeComponent();
             CargarProductos();
+            CargarClientes();
         }
 
         private void GuardarProductos()
@@ -29,6 +32,35 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             File.WriteAllText(rutaArchivo, json);
         }
 
+        private void GuardarClientes()
+        {
+            string json = JsonConvert.SerializeObject(listaClientes, Formatting.Indented);
+
+            File.WriteAllText(rutaClientes, json);
+        }
+
+        private void CargarClientes()
+        {
+            if (File.Exists(rutaClientes))
+            {
+                string json = File.ReadAllText(rutaClientes);
+
+                listaClientes = JsonConvert.DeserializeObject<List<Cliente>>(json);
+
+                dataGridView2.Rows.Clear();
+
+                foreach (Cliente cliente in listaClientes)
+                {
+                    dataGridView2.Rows.Add(
+                        cliente.nit,
+                        cliente.nombre,
+                        cliente.apellido,
+                        cliente.direccion,
+                        cliente.telefono
+                    );
+                }
+            }
+        }
         private void CargarProductos()
         {
             if (File.Exists(rutaArchivo))
@@ -91,21 +123,6 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             limpiarCampos();
         }
 
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex >= 0)
-            {
-                DataGridViewRow fila = dataGridView1.Rows[e.RowIndex];
-
-                textBox1.Text = fila.Cells[0].Value.ToString();
-                textBox2.Text = fila.Cells[1].Value.ToString();
-                textBox3.Text = fila.Cells[2].Value.ToString();
-                textBox4.Text = fila.Cells[3].Value.ToString();
-                textBox5.Text = fila.Cells[4].Value.ToString();
-                textBox6.Text = fila.Cells[5].Value.ToString();
-            }
-        }
-
         private void button2_Click(object sender, EventArgs e)
         {
             if (dataGridView1.CurrentRow != null)
@@ -153,6 +170,116 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
                 GuardarProductos();
 
                 MessageBox.Show("Producto eliminado correctamente");
+            }
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            string nit = textBox7.Text;
+            string nombre = textBox8.Text;
+            string apellido = textBox9.Text;
+            string direccion = textBox10.Text;
+            string telefono = textBox11.Text;
+
+            Cliente nuevoCliente = new Cliente(
+                nit,
+                nombre,
+                apellido,
+                direccion,
+                telefono
+            );
+
+            listaClientes.Add(nuevoCliente);
+
+            dataGridView2.Rows.Add(
+                nuevoCliente.nit,
+                nuevoCliente.nombre,
+                nuevoCliente.apellido,
+                nuevoCliente.direccion,
+                nuevoCliente.telefono
+            );
+
+            GuardarClientes();
+
+            MessageBox.Show("Cliente agregado correctamente");
+            limpiar_clientes();
+        }
+
+        private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow fila = dataGridView2.Rows[e.RowIndex];
+
+                textBox7.Text = fila.Cells[0].Value.ToString();
+                textBox8.Text = fila.Cells[1].Value.ToString();
+                textBox9.Text = fila.Cells[2].Value.ToString();
+                textBox10.Text = fila.Cells[3].Value.ToString();
+                textBox11.Text = fila.Cells[4].Value.ToString();
+            }
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            if (dataGridView2.CurrentRow != null)
+            {
+                int fila = dataGridView2.CurrentRow.Index;
+
+                listaClientes[fila].nit = textBox7.Text;
+                listaClientes[fila].nombre = textBox8.Text;
+                listaClientes[fila].apellido = textBox9.Text;
+                listaClientes[fila].direccion = textBox10.Text;
+                listaClientes[fila].telefono = textBox11.Text;
+
+                dataGridView2.Rows[fila].Cells[0].Value = textBox7.Text;
+                dataGridView2.Rows[fila].Cells[1].Value = textBox8.Text;
+                dataGridView2.Rows[fila].Cells[2].Value = textBox9.Text;
+                dataGridView2.Rows[fila].Cells[3].Value = textBox10.Text;
+                dataGridView2.Rows[fila].Cells[4].Value = textBox11.Text;
+
+                GuardarClientes();
+
+                MessageBox.Show("Cliente editado correctamente");
+            }
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            if (dataGridView2.CurrentRow != null)
+            {
+                int fila = dataGridView2.CurrentRow.Index;
+
+                listaClientes.RemoveAt(fila);
+
+                dataGridView2.Rows.RemoveAt(fila);
+
+                GuardarClientes();
+
+                MessageBox.Show("Cliente eliminado correctamente");
+            }
+        }
+
+        private void limpiar_clientes()
+        {
+            textBox7.Clear();
+            textBox8.Clear();
+            textBox9.Clear();
+            textBox10.Clear();
+            textBox11.Clear();
+        }
+
+        private void dataGridView1_CellContentClick_1(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow fila = dataGridView1.Rows[e.RowIndex];
+
+                textBox1.Text = fila.Cells[0].Value.ToString();
+                textBox2.Text = fila.Cells[1].Value.ToString();
+                textBox3.Text = fila.Cells[2].Value.ToString();
+                textBox4.Text = fila.Cells[3].Value.ToString();
+                textBox5.Text = fila.Cells[4].Value.ToString();
+                textBox6.Text = fila.Cells[5].Value.ToString();
             }
         }
     }
