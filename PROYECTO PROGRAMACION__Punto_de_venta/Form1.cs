@@ -413,8 +413,14 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             if (indice >= 0)
             {
                 Producto producto = listaProductos[indice];
-
                 int cantidad = Convert.ToInt32(textBox14.Text);
+
+                if (cantidad > producto.existencia)
+                {
+                    MessageBox.Show("No hay suficiente stock");
+
+                    return;
+                }
 
                 double subtotal = producto.precioVenta * cantidad;
 
