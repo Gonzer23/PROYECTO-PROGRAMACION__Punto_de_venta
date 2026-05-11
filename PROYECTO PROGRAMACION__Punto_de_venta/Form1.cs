@@ -598,5 +598,51 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
 
             textBox16.Text = totalVentas.ToString();
         }
+
+        private void button10_Click(object sender, EventArgs e)
+        {
+            DateTime fechaInicio = dateTimePicker4.Value.Date;
+
+            DateTime fechaFinal = dateTimePicker5.Value.Date;
+
+            double gananciaTotal = 0;
+
+            foreach (Venta venta in listaVentas)
+            {
+                DateTime fechaVenta =
+                    Convert.ToDateTime(venta.fecha);
+
+                if (fechaVenta >= fechaInicio &&
+                    fechaVenta <= fechaFinal)
+                {
+                    foreach (DetalleVenta detalle in listaDetalleVentas)
+                    {
+                        if (detalle.numeroFactura ==
+                            venta.numeroFactura)
+                        {
+                            Producto producto =
+                                listaProductos.Find(
+                                    p => p.codigo ==
+                                    detalle.codigoProducto
+                                );
+
+                            if (producto != null)
+                            {
+                                double gananciaProducto =
+                                    (producto.precioVenta -
+                                     producto.precioCompra)
+                                     * detalle.cantidad;
+
+                                gananciaTotal +=
+                                    gananciaProducto;
+                            }
+                        }
+                    }
+                }
+            }
+
+            textBox17.Text =
+                gananciaTotal.ToString();
+        }
     }
 }
