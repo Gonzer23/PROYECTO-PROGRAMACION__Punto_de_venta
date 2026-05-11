@@ -666,6 +666,7 @@
             this.Column16});
             this.dataGridView3.Location = new System.Drawing.Point(6, 19);
             this.dataGridView3.Name = "dataGridView3";
+            this.dataGridView3.ReadOnly = true;
             this.dataGridView3.Size = new System.Drawing.Size(872, 138);
             this.dataGridView3.TabIndex = 0;
             // 
@@ -734,6 +735,7 @@
             this.button7.TabIndex = 11;
             this.button7.Text = "AGREGAR A VENTA";
             this.button7.UseVisualStyleBackColor = true;
+            this.button7.Click += new System.EventHandler(this.button7_Click);
             // 
             // textBox14
             // 

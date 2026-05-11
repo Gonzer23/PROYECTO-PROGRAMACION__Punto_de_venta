@@ -17,6 +17,7 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
         List<Producto> listaProductos = new List<Producto>();
         string rutaArchivo = "productos.json";
         List<Cliente> listaClientes = new List<Cliente>();
+        double totalVenta = 0;
         string rutaClientes = "clientes.json";
         public Form1()
         {
@@ -312,6 +313,34 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             {
                 textBox12.Text = listaClientes[indice].nombre;
                 textBox13.Text = listaClientes[indice].apellido;
+            }
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            int indice = comboBox2.SelectedIndex;
+
+            if (indice >= 0)
+            {
+                Producto producto = listaProductos[indice];
+
+                int cantidad = Convert.ToInt32(textBox14.Text);
+
+                double subtotal = producto.precioVenta * cantidad;
+
+                dataGridView3.Rows.Add(
+                    producto.codigo,
+                    producto.nombre,
+                    cantidad,
+                    producto.precioVenta,
+                    subtotal
+                );
+
+                totalVenta += subtotal;
+
+                textBox15.Text = totalVenta.ToString();
+
+                MessageBox.Show("Producto agregado a la venta");
             }
         }
     }
