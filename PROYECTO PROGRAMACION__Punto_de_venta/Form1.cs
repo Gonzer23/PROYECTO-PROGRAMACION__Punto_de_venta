@@ -23,6 +23,8 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             InitializeComponent();
             CargarProductos();
             CargarClientes();
+            CargarClientesComboBox();
+            CargarProductosComboBox();
         }
 
         private void GuardarProductos()
@@ -89,6 +91,24 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
 
         }
 
+        private void CargarClientesComboBox()
+        {
+            comboBox1.Items.Clear();
+
+            foreach (Cliente cliente in listaClientes)
+            {
+                comboBox1.Items.Add(cliente.nit + " - " + cliente.nombre);
+            }
+        }
+        private void CargarProductosComboBox()
+        {
+            comboBox2.Items.Clear();
+
+            foreach (Producto producto in listaProductos)
+            {
+                comboBox2.Items.Add(producto.codigo + " - " + producto.nombre);
+            }
+        }
         private void button1_Click(object sender, EventArgs e)
         {
             int codigo = Convert.ToInt32(textBox1.Text);
@@ -119,7 +139,8 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
             );
 
             MessageBox.Show("Producto agregado correctamente");
-            GuardarProductos(); 
+            GuardarProductos();
+            CargarProductosComboBox();
             limpiarCampos();
         }
 
@@ -280,6 +301,17 @@ namespace PROYECTO_PROGRAMACION__Punto_de_venta
                 textBox4.Text = fila.Cells[3].Value.ToString();
                 textBox5.Text = fila.Cells[4].Value.ToString();
                 textBox6.Text = fila.Cells[5].Value.ToString();
+            }
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int indice = comboBox1.SelectedIndex;
+
+            if (indice >= 0)
+            {
+                textBox12.Text = listaClientes[indice].nombre;
+                textBox13.Text = listaClientes[indice].apellido;
             }
         }
     }
